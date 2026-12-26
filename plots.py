@@ -24,9 +24,9 @@ def moving_average(values, window=200):
 def plot_q_learning_curve(history: dict, path: str):
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
     returns = history["returns"]
-    axes[0].plot(returns, color="#b0bec5", linewidth=0.5, alpha=0.6,
+    axes[0].plot(returns, color="#CBD5E1", linewidth=0.5, alpha=0.6,
                  label="episode return")
-    axes[0].plot(moving_average(returns), color="#1565c0", linewidth=2,
+    axes[0].plot(moving_average(returns), color="#2563EB", linewidth=2,
                  label="moving average (200)")
     axes[0].set_xlabel("Training episode")
     axes[0].set_ylabel("Return")
@@ -35,7 +35,7 @@ def plot_q_learning_curve(history: dict, path: str):
     axes[0].grid(alpha=0.3)
 
     success = np.asarray(history["successes"]) * 100
-    axes[1].plot(moving_average(success), color="#2e7d32", linewidth=2)
+    axes[1].plot(moving_average(success), color="#16A36A", linewidth=2)
     axes[1].set_xlabel("Training episode")
     axes[1].set_ylabel("Success rate (%)")
     axes[1].set_ylim(-5, 105)
@@ -55,24 +55,24 @@ def plot_policy(Q: np.ndarray, path: str):
         ax.set_ylim(6, 0)
         ax.set_xticks(range(7))
         ax.set_yticks(range(7))
-        ax.grid(color="#cccccc")
+        ax.grid(color="#E5EAF1")
         ax.set_xticklabels([])
         ax.set_yticklabels([])
         ax.set_aspect("equal")
         for x in range(6):
             for y in range(6):
                 if (x, y) in env.shelves:
-                    ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#8d6e63"))
+                    ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#CBD5E1"))
                     continue
                 action = int(np.argmax(Q[x, y, carrying]))
                 dx, dy = ARROWS[action]
                 ax.annotate("", xy=(x + 0.5 + dx, y + 0.5 + dy),
                             xytext=(x + 0.5 - dx, y + 0.5 - dy),
-                            arrowprops=dict(arrowstyle="->", color="#1565c0",
+                            arrowprops=dict(arrowstyle="->", color="#2563EB",
                                             linewidth=1.6))
-        for cell, label, colour in [(env.start_cell, "S", "#37474f"),
-                                    (env.fixed_pickup, "P", "#e65100"),
-                                    (env.fixed_drop, "D", "#2e7d32")]:
+        for cell, label, colour in [(env.start_cell, "S", "#172033"),
+                                    (env.fixed_pickup, "P", "#EA580C"),
+                                    (env.fixed_drop, "D", "#16A36A")]:
             ax.text(cell[0] + 0.5, cell[1] + 0.5, label, ha="center",
                     va="center", fontsize=13, fontweight="bold", color=colour,
                     bbox=dict(boxstyle="circle,pad=0.25", facecolor="white",
@@ -89,7 +89,7 @@ def plot_policy(Q: np.ndarray, path: str):
 def plot_dqn_curves(histories: dict, path: str):
     """histories: {label: [history per seed]} - mean success curve per method."""
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharex=True)
-    colours = {"DQN": "#6a1b9a", "Double DQN": "#1565c0"}
+    colours = {"DQN": "#7C3AED", "Double DQN": "#2563EB"}
     for label, runs in histories.items():
         colour = colours.get(label, None)
         for run in runs:
@@ -133,16 +133,16 @@ def plot_layouts(path: str):
         ax.set_ylim(env.height, 0)
         ax.set_xticks(range(env.width + 1))
         ax.set_yticks(range(env.height + 1))
-        ax.grid(color="#cccccc")
+        ax.grid(color="#E5EAF1")
         ax.set_xticklabels([])
         ax.set_yticklabels([])
         ax.set_aspect("equal")
         for (x, y) in env.shelves:
-            ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#8d6e63"))
-        marks = [(env.start_cell, "R", "#1565c0"),
-                 (env.pickup, "P", "#e65100"), (env.drop, "D", "#2e7d32")]
+            ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#CBD5E1"))
+        marks = [(env.start_cell, "R", "#2563EB"),
+                 (env.pickup, "P", "#EA580C"), (env.drop, "D", "#16A36A")]
         if env.charger_cell:
-            marks.append((env.charger_cell, "⚡", "#f2b705"))
+            marks.append((env.charger_cell, "⚡", "#D97706"))
         for cell, label, colour in marks:
             ax.text(cell[0] + 0.5, cell[1] + 0.5, label, ha="center",
                     va="center", fontsize=12, fontweight="bold", color=colour,

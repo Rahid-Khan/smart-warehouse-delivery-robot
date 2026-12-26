@@ -334,54 +334,54 @@ class _WarehouseBase(gym.Env):
         ax.set_ylim(self.height, 0)          # row 0 at the top
         ax.set_xticks(range(self.width + 1))
         ax.set_yticks(range(self.height + 1))
-        ax.grid(color="#cccccc", linewidth=0.8)
+        ax.grid(color="#E5EAF1", linewidth=0.8)
         ax.set_xticklabels([])
         ax.set_yticklabels([])
         ax.set_aspect("equal")
 
         for x in range(self.width):
             for y in range(self.height):
-                ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#f7f7f2",
-                                       edgecolor="#cccccc", linewidth=0.8))
+                ax.add_patch(Rectangle((x, y), 1, 1, facecolor="#F1F5F9",
+                                       edgecolor="#E5EAF1", linewidth=0.8))
         for (x, y) in self.shelves:
             ax.add_patch(Rectangle((x + 0.06, y + 0.06), 0.88, 0.88,
-                                   facecolor="#8d6e63", edgecolor="#5d4037"))
+                                   facecolor="#CBD5E1", edgecolor="#94A3B8"))
             ax.text(x + 0.5, y + 0.5, "▦", ha="center", va="center",
-                    fontsize=13, color="white")
+                    fontsize=13, color="#64748B")
         if self.charger_cell:
             cx, cy = self.charger_cell
             ax.add_patch(Rectangle((cx + 0.06, cy + 0.06), 0.88, 0.88,
-                                   facecolor="#fff3c4", edgecolor="#f2b705",
+                                   facecolor="#FEF3C7", edgecolor="#D97706",
                                    linewidth=2))
             ax.text(cx + 0.5, cy + 0.52, "⚡", ha="center", va="center",
                     fontsize=15)
         if not self._carrying:
             px, py = self._pickup
             ax.add_patch(Rectangle((px + 0.18, py + 0.18), 0.64, 0.64,
-                                   facecolor="#fb8c00", edgecolor="#e65100",
+                                   facecolor="#EA580C", edgecolor="#C2410C",
                                    linewidth=2))
             ax.text(px + 0.5, py + 0.52, "P", ha="center", va="center",
                     fontsize=13, fontweight="bold", color="white")
         dx_, dy_ = self._drop
         ax.add_patch(Rectangle((dx_ + 0.08, dy_ + 0.08), 0.84, 0.84,
-                               facecolor="#c8e6c9", edgecolor="#2e7d32",
+                               facecolor="#DCFCE7", edgecolor="#16A36A",
                                linewidth=2))
         ax.text(dx_ + 0.5, dy_ + 0.52, "D", ha="center", va="center",
-                fontsize=13, fontweight="bold", color="#2e7d32")
+                fontsize=13, fontweight="bold", color="#16A36A")
         rx, ry = self._robot
-        ax.add_patch(Circle((rx + 0.5, ry + 0.5), 0.34, facecolor="#1565c0",
-                            edgecolor="#0d47a1", linewidth=2, zorder=5))
+        ax.add_patch(Circle((rx + 0.5, ry + 0.5), 0.34, facecolor="#2563EB",
+                            edgecolor="#1D4ED8", linewidth=2, zorder=5))
         ax.text(rx + 0.5, ry + 0.52, "R", ha="center", va="center",
                 fontsize=12, fontweight="bold", color="white", zorder=6)
         if self._carrying:
             ax.add_patch(Rectangle((rx + 0.62, ry + 0.08), 0.3, 0.3,
-                                   facecolor="#fb8c00", edgecolor="#e65100",
+                                   facecolor="#EA580C", edgecolor="#C2410C",
                                    zorder=7))
 
         title = (f"step {self._steps}   carrying: {'yes' if self._carrying else 'no'}")
         if self.has_battery:
             title += f"   battery: {self._battery:.2f}"
-        ax.set_title(title, fontsize=11)
+        ax.set_title(title, fontsize=11, color="#172033")
         self._fig.tight_layout()
 
         if self.render_mode == "rgb_array":

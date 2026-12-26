@@ -242,3 +242,12 @@ only vetoes certain collisions and reports every intervention.
 
 **How do I run the platform?** Backend uvicorn on port 8000, frontend
 `npm run dev` on 5173 (exact commands in README / docs/DEMO_GUIDE.md).
+
+### Final release (white UI) — what changed last?
+Only presentation and correctness, not the agents or results: the dashboard
+was redesigned to a clean white enterprise interface, the demo GIF and
+figures were regenerated in the same palette, the Overview collisions metric
+is now read from backend evaluation data (nothing hardcoded), the backend
+model registry refreshes through a proper method, and the frontend was split
+into components/pages. All benchmark numbers are unchanged; see
+`docs/FINAL_RELEASE_CHECKLIST.md`.

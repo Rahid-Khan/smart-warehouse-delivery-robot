@@ -46,6 +46,10 @@ and a React + TypeScript operations dashboard with a clean white enterprise inte
 
 ![Interactive warehouse simulator](docs/screenshots/simulator.png)
 
+Saved-model demonstration (3 deliveries + 1 honest failure):
+
+![Demo animation](demo/demo.gif)
+
 **Advanced agent.** Dueling Double DQN + Prioritized Experience Replay +
 3-step returns, trained with **domain randomization** (random valid shelf
 layouts, starts and battery levels) and validation-based best-checkpoint
@@ -72,7 +76,7 @@ Tests: `PYTHONPATH=.:backend KERAS_BACKEND=jax .venv/bin/python -m pytest
 backend/tests -q` and `python tests/test_env.py`.
 Docs: `docs/ARCHITECTURE.md`, `docs/AGENT_DESIGN.md`,
 `docs/TRAINING_PIPELINE.md`, `docs/API_REFERENCE.md`,
-`docs/EXPERIMENTS.md`, `docs/DEMO_GUIDE.md`, `docs/LIMITATIONS.md`.
+`docs/EXPERIMENTS.md`, `docs/DEMO_GUIDE.md`, `docs/LIMITATIONS.md`, `docs/FINAL_RELEASE_CHECKLIST.md`.
 
 
 ## How to run (original assignment)

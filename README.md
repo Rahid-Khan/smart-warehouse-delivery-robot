@@ -42,7 +42,7 @@ were fixed, while the enhanced state was decisive.
 The assignment above is preserved exactly. On top of it, the project now
 also runs as an interactive **autonomous warehouse robotics simulation
 platform**: a FastAPI backend wrapping the same Python/Gymnasium engine,
-and a React + TypeScript operations dashboard.
+and a React + TypeScript operations dashboard with a clean white enterprise interface.
 
 ![Interactive warehouse simulator](docs/screenshots/simulator.png)
 

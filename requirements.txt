@@ -1,0 +1,6 @@
+gymnasium>=0.29
+numpy>=1.26
+matplotlib>=3.8
+tensorflow>=2.16
+imageio>=2.34
+pillow>=10.0

@@ -1,0 +1,12 @@
+{
+  "agent": "Dueling Double DQN + PER + N-step",
+  "state_size": 21,
+  "seed": 336,
+  "gamma": 0.97,
+  "n_step": 3,
+  "batch_size": 64,
+  "learning_rate": 0.0007,
+  "env_steps": 165423,
+  "episodes_done": 6000,
+  "feature_version": "v1-enhanced-21"
+}

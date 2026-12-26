@@ -11,17 +11,16 @@ import { Docs } from "./pages/Docs";
 
 type Page =
   | "overview" | "simulator" | "agents" | "training"
-  | "planning" | "analytics" | "models" | "docs";
+  | "planning" | "analytics" | "docs";
 
-const NAV: { id: Page; label: string; hint: string }[] = [
-  { id: "overview", label: "Overview", hint: "System health & performance" },
-  { id: "simulator", label: "Warehouse Simulator", hint: "Live autonomous robot" },
-  { id: "agents", label: "AI Agent Laboratory", hint: "Policies & comparison" },
-  { id: "training", label: "Training Laboratory", hint: "Live RL metrics" },
-  { id: "planning", label: "Path Planning", hint: "Learned vs classical" },
-  { id: "analytics", label: "Experiment Analytics", hint: "Benchmarks & exports" },
-  { id: "models", label: "Model Management", hint: "Checkpoints & registry" },
-  { id: "docs", label: "Technical Documentation", hint: "Architecture & guides" },
+const NAV: { id: Page; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "simulator", label: "Simulator" },
+  { id: "agents", label: "Agents" },
+  { id: "training", label: "Training" },
+  { id: "planning", label: "Path Planning" },
+  { id: "analytics", label: "Analytics" },
+  { id: "docs", label: "Documentation" },
 ];
 
 export default function App() {
@@ -57,15 +56,12 @@ export default function App() {
               className={page === item.id ? "active" : ""}
               onClick={() => setPage(item.id)}
             >
-              {item.label}
-              <small>{item.hint}</small>
+{item.label}
             </button>
           ))}
         </nav>
         <p className="muted small side-note">
-          CSC-342(L) · Seed S = 336
-          <br />
-          Simulation only — no physical robot.
+CSC-342(L) · Seed 336 · Simulation
         </p>
       </aside>
       <main><div key={page} className="page-enter">
@@ -82,7 +78,6 @@ export default function App() {
         {page === "training" && <Training />}
         {page === "planning" && <Planning />}
         {page === "analytics" && <Analytics summary={summary} />}
-        {page === "models" && <Agents models={models} />}
         {page === "docs" && <Docs />}
         </div>
       </main>

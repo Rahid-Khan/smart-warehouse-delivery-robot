@@ -231,3 +231,8 @@ input:focus, select:focus { outline: none; border-color: var(--accent);
   *, *::before, *::after { animation-duration: .01ms !important;
     transition-duration: .01ms !important; }
 }
+
+/* Clean layout fixes: tables never overflow small screens */
+.table { display: block; overflow-x: auto; }
+.card p { overflow-wrap: anywhere; }
+nav button { font-weight: 550; }

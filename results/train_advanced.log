@@ -1,0 +1,30 @@
+Training advanced agent: 6000 episodes, domain randomization, run 387b580740cb
+  episode 324/6000 eps=0.85 recent success=6.0%
+  episode 626/6000 eps=0.70 recent success=19.0%
+  episode 939/6000 eps=0.55 recent success=41.0%
+  episode 1236/6000 eps=0.41 recent success=64.5%
+  episode 1500/6000 eps=0.29 recent success=66.5%
+  episode 1794/6000 eps=0.15 recent success=70.5%
+  episode 2048/6000 eps=0.05 recent success=74.5%
+  episode 2355/6000 eps=0.05 recent success=73.0%
+  episode 2611/6000 eps=0.05 recent success=77.0%
+  episode 2931/6000 eps=0.05 recent success=74.5%
+  episode 3254/6000 eps=0.05 recent success=76.0%
+  episode 3582/6000 eps=0.05 recent success=72.0%
+  episode 3836/6000 eps=0.05 recent success=77.0%
+  episode 4173/6000 eps=0.05 recent success=76.5%
+  episode 4486/6000 eps=0.05 recent success=79.5%
+  episode 4759/6000 eps=0.05 recent success=74.5%
+  episode 5074/6000 eps=0.05 recent success=76.5%
+  episode 5356/6000 eps=0.05 recent success=81.5%
+  episode 5648/6000 eps=0.05 recent success=79.5%
+  episode 5915/6000 eps=0.05 recent success=79.5%
+Training status: completed 
+original   original_dqn   success 99.5% CI95 [97.2%, 99.9%] steps 17.4 collisions 0.00
+original   advanced       success 96.5% CI95 [93.0%, 98.3%] steps 17.8 collisions 0.00
+validation original_dqn   success 76.0% CI95 [69.6%, 81.4%] steps 26.4 collisions 0.00
+validation advanced       success 84.5% CI95 [78.8%, 88.9%] steps 24.7 collisions 0.00
+test       original_dqn   success 72.5% CI95 [65.9%, 78.2%] steps 26.3 collisions 0.00
+test       advanced       success 84.0% CI95 [78.3%, 88.4%] steps 23.0 collisions 0.00
+stress      {'original_dqn': {'success_rate': 0.635, 'mean_steps': 29.265, 'mean_collisions': 0.0, 'episodes': 200}, 'advanced': {'success_rate': 0.805, 'mean_steps': 24.325, 'mean_collisions': 0.0, 'episodes': 200}}
+Saved /home/hatch/workspace/smart-warehouse-delivery-robot/models/advanced_agent.weights.h5 and /home/hatch/workspace/smart-warehouse-delivery-robot/results/advanced_results.json in 15.6 minutes

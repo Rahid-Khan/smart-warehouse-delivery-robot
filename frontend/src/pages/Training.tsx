@@ -30,11 +30,8 @@ export function Training() {
   const returns: number[] = status?.history?.returns ?? [];
   return (
     <section>
-      <h2>Training Laboratory</h2>
-      <p className="muted">
-        Genuine live training of the advanced agent with domain randomization.
-        Training never starts automatically; one job at a time.
-      </p>
+      <h2>Training</h2>
+      <p className="muted">Live advanced-agent training. One job at a time.</p>
       {error && <p className="error">{error}</p>}
       <div className="controls inline">
         <label>Episodes

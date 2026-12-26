@@ -84,16 +84,11 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
   const elapsed = Math.max(0, Math.round((Date.now() - startedAt.current) / 1000));
   return (
     <section>
-      <h2>Interactive Warehouse Simulator
+      <h2>Simulator
         <span className={`live-badge ${playing ? "on" : ""}`}>
           <i />{playing ? "LIVE TRACKING" : snap.done ? "EPISODE DONE" : "READY"}
         </span>
       </h2>
-      <p className="muted">
-        The robot moves only on backend simulation state. Blue line = BFS
-        reference plan, green line = executed path. This is a simulation,
-        not a physical robot.
-      </p>
       {error && <p className="error">{error}</p>}
       <div className="sim-layout">
         <div><WarehouseCanvas snap={snap} onCellClick={onCellClick} /><WarehouseLegend /></div>
@@ -135,11 +130,11 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
             </label>
             <div className="btn-row">
               <button className={editMode === "pickup" ? "active" : ""}
-                onClick={() => setEditMode("pickup")}>Move pickup (click cell)</button>
+                onClick={() => setEditMode("pickup")}>Move pickup</button>
               <button className={editMode === "drop" ? "active" : ""}
-                onClick={() => setEditMode("drop")}>Move drop (click cell)</button>
+                onClick={() => setEditMode("drop")}>Move drop</button>
             </div>
-            <h4>Guided demo scenarios</h4>
+            <h4>Scenarios</h4>
             <div className="btn-row">
               <button onClick={() => scenario("normal")}>Normal delivery</button>
               <button onClick={() => scenario("changed")}>Changed layout</button>
@@ -180,13 +175,9 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
             )}
           </div>
           <div className="stats">
-            <div><span>Robot</span><strong>({snap.robot.join(", ")})</strong></div>
-            <div><span>Target</span><strong>{snap.carrying ? `Drop (${snap.drop.join(", ")})` : `Pickup (${snap.pickup.join(", ")})`}</strong></div>
             <div><span>Steps</span><strong>{snap.steps}</strong></div>
             <div><span>Reward</span><strong>{snap.total_reward.toFixed(0)}</strong></div>
             <div><span>Collisions</span><strong>{snap.collisions}</strong></div>
-            <div><span>Event</span><strong>{snap.event}</strong></div>
-            <div><span>Last action</span><strong>{snap.last_action ?? "—"}</strong></div>
             <div><span>Status</span><strong>
               {snap.done ? (snap.delivered ? "Delivered ✓" : "Failed") : "Running"}
             </strong></div>
@@ -208,7 +199,7 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
               {snap.safety.in_loop && " · loop detected"}
             </p>
           )}
-          <h4>Q-values (agent decision)</h4>
+          <h4>Q-values</h4>
           {snap.action_names.map((name, i) => (
             <div className="bar-row" key={name}>
               <span className="bar-label">{name}</span>
@@ -219,11 +210,6 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
               <span className="bar-value">{snap.q_values[i].toFixed(2)}</span>
             </div>
           ))}
-          <p className="muted small">
-            Explanation: the agent picks the action with the highest Q-value —
-            its learned estimate of total future reward. Watch Q-values change
-            as the robot nears the parcel, then switches target to the drop.
-          </p>
         </div>
       </div>
     </section>

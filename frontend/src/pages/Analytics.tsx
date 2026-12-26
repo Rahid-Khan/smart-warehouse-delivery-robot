@@ -6,11 +6,8 @@ export function Analytics({ summary }: { summary: any }) {
     .filter((s) => suites[s]);
   return (
     <section>
-      <h2>Experiment Analytics</h2>
-      <p className="muted">
-        Original DQN vs advanced agent on identical scenario suites.
-        Validation/test layouts were never used in advanced-agent training.
-      </p>
+      <h2>Analytics</h2>
+      <p className="muted">Original vs advanced, identical suites.</p>
       {rows.length === 0 && <p className="muted">Advanced experiment not run yet.</p>}
       {rows.length > 0 && (
         <table className="table">
@@ -28,7 +25,7 @@ export function Analytics({ summary }: { summary: any }) {
           </tbody>
         </table>
       )}
-      <h3>Export experiment registry</h3>
+      <h3>Export</h3>
       <div className="btn-row">
         <a className="button" href="/api/experiments/export.json">Download JSON</a>
         <a className="button" href="/api/experiments/export.csv">Download CSV</a>

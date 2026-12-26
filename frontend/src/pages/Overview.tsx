@@ -12,22 +12,15 @@ export function Overview({ summary, models }: { summary: any; models: ModelInfo[
   const cards = [
     ["Active model", best?.name ?? "—"],
     ["Best success rate", pct(best?.success_rate)],
-    ["DQN mean (3 seeds)", pct(hist?.DQN?.mean?.success_rate)],
-    ["Double DQN mean (3 seeds)", pct(hist?.["Double DQN"]?.mean?.success_rate)],
     ["Advanced, unseen layouts", pct(adv?.test?.advanced?.success_rate)],
     ["Original, unseen layouts", pct(adv?.test?.original_dqn?.success_rate)],
-    ["Collisions / episode (advanced, unseen)",
+    ["Collisions / episode",
      adv?.test?.advanced?.mean_collisions?.toFixed(2) ?? "unavailable"],
     ["BFS optimum (steps)", hist?.optimal_bfs_mean_steps?.toFixed(1) ?? "—"],
   ];
   return (
     <section>
-      <h2>Executive Overview</h2>
-      <p className="muted">
-        Autonomous warehouse robotics and reinforcement-learning simulation
-        platform. Every number below is read live from the backend results
-        store — nothing is hardcoded.
-      </p>
+      <h2>Overview</h2>
       <div className="cards">
         {cards.map(([label, value]) => (
           <div className="card" key={label}>
@@ -36,7 +29,7 @@ export function Overview({ summary, models }: { summary: any; models: ModelInfo[
           </div>
         ))}
       </div>
-      <h3>Success rate by agent</h3>
+      <h3>Success by agent</h3>
       <BarChart
         data={models
           .filter((m) => m.success_rate !== null)

@@ -27,11 +27,8 @@ export function Planning() {
   };
   return (
     <section>
-      <h2>Path Planning & Navigation Intelligence</h2>
-      <p className="muted">
-        Same layout, same task: exact planners (BFS/A*) vs learned policies.
-        Blue = BFS reference, green = selected agent's executed path.
-      </p>
+      <h2>Path Planning</h2>
+      <p className="muted">BFS/A* vs learned policies, same task.</p>
       <div className="controls inline">
         <label>Layout seed
           <input type="number" value={layoutSeed}

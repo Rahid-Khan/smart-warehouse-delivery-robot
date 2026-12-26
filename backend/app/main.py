@@ -123,7 +123,7 @@ def health():
 
 @app.get("/api/models")
 def list_models():
-    registry.__init__(ROOT)   # refresh measured metrics from results files
+    registry.refresh()
     return {"models": registry.list_models()}
 
 
@@ -142,7 +142,7 @@ def get_model(model_id: str):
 
 @app.get("/api/analytics/summary")
 def analytics_summary():
-    registry.__init__(ROOT)
+    registry.refresh()
     return {"historical": registry.results,
             "advanced": {k: v for k, v in registry.advanced.items()
                          if k != "history"},

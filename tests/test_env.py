@@ -97,6 +97,33 @@ def test_extra_shelves_stress_layout():
     assert len(env.shelves) == 18
 
 
+
+
+def test_invalid_reset_options_rejected():
+    env = LargeWarehouseEnv(layout_seed=336)
+    shelf = next(iter(env.shelves))
+    bad_options = [
+        {"pickup": shelf},                       # pickup inside a shelf
+        {"drop": (10, 0)},                       # drop outside the grid
+        {"robot": (-1, 0)},                      # robot outside the grid
+        {"pickup": (2, 2), "drop": (2, 2)},      # pickup == drop
+        {"pickup": env.charger_cell},            # pickup on the charger
+        {"battery": 0.0},                        # dead battery at reset
+        {"battery": 1.5},                        # battery above full
+        {"robot": (3, 3), "pickup": (3, 3)},     # start on pickup, not carrying
+    ]
+    for options in bad_options:
+        try:
+            env.reset(seed=1, options=options)
+        except ValueError:
+            continue
+        raise AssertionError(f"options {options} should have been rejected")
+    # Valid overrides still work (instructor moving cells in the demo).
+    _, info = env.reset(seed=1, options={"pickup": (2, 2), "drop": (8, 8),
+                                         "battery": 0.5})
+    assert info["pickup"] == (2, 2) and info["battery"] == 0.5
+
+
 if __name__ == "__main__":
     for name, fn in sorted(list(globals().items())):
         if name.startswith("test_"):

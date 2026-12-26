@@ -10,7 +10,7 @@ import numpy as np
 from warehouse_env import (ACTION_NAMES, LargeWarehouseEnv, SmallWarehouseEnv,
                            enhanced_features)
 
-from ..rl.planners import SafetyLayer, delivery_plan
+from ..rl.planners import DELTAS, SafetyLayer, bfs_path, delivery_plan
 
 
 class SimulationSession:
@@ -76,6 +76,30 @@ class SimulationSession:
         if self.safety_enabled and self.warehouse == "large":
             action, intervened = self.safety.safe_action(
                 self.env, self.env.robot, action, q_values)
+            # Assisted accuracy: recover from loops and rescue a battery
+            # that cannot finish the delivery. Interventions are counted
+            # and reported, never hidden as pure RL performance.
+            env = self.env
+            target = env.drop if env.carrying else env.pickup
+            feas = self.safety.battery_feasible(
+                env, env.robot, env.pickup, env.drop, env.carrying,
+                env.battery)
+            goal = None
+            if (not feas["can_complete_delivery"]
+                    and feas["can_reach_charger"]
+                    and env.robot != env.charger_cell):
+                goal = env.charger_cell
+            elif self.safety.in_loop():
+                goal = target
+            if goal is not None:
+                path = bfs_path(env, env.robot, goal)
+                if path and len(path) > 1:
+                    nxt = path[1]
+                    delta = (nxt[0] - env.robot[0], nxt[1] - env.robot[1])
+                    if delta in DELTAS:
+                        action = DELTAS.index(delta)
+                        intervened = True
+                        self.safety.interventions += 1
         self.obs, reward, terminated, truncated, self.info = \
             self.env.step(action)
         self.total_reward += reward

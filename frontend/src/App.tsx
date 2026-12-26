@@ -1,85 +1,163 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
-import type { ModelInfo } from "./api";
-import { Overview } from "./pages/Overview";
-import { Simulator } from "./pages/Simulator";
-import { Agents } from "./pages/Agents";
-import { Training } from "./pages/Training";
-import { Planning } from "./pages/Planning";
-import { Analytics } from "./pages/Analytics";
-import { Docs } from "./pages/Docs";
+import type { ModelInfo, Snapshot } from "./api";
+import { IsoCanvas } from "./components/IsoCanvas";
 
-type Page =
-  | "overview" | "simulator" | "agents" | "training"
-  | "planning" | "analytics" | "docs";
-
-const NAV: { id: Page; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "simulator", label: "Simulator" },
-  { id: "agents", label: "Agents" },
-  { id: "training", label: "Training" },
-  { id: "planning", label: "Path Planning" },
-  { id: "analytics", label: "Analytics" },
-  { id: "docs", label: "Documentation" },
+const FLEET = [
+  { id: "dqn-original", code: "AMR-338", name: "DQN · seed 338" },
+  { id: "double-dqn", code: "AMR-117", name: "Double DQN" },
+  { id: "advanced", code: "AMR-204", name: "Advanced Dueling DQN" },
 ];
 
 export default function App() {
-  const [page, setPage] = useState<Page>("overview");
+  const [snap, setSnap] = useState<Snapshot | null>(null);
   const [models, setModels] = useState<ModelInfo[]>([]);
-  const [summary, setSummary] = useState<unknown>(null);
-  const [backendOk, setBackendOk] = useState<boolean | null>(null);
+  const [modelId, setModelId] = useState("dqn-original");
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(4);
+  const [layoutSeed, setLayoutSeed] = useState(336);
+  const [error, setError] = useState("");
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => { api.models().then((r) => setModels(r.models)).catch(() => {}); }, []);
+
+  const create = useCallback(async (model = modelId, seed = layoutSeed) => {
+    setError("");
+    try {
+      setSnap(await api.createSimulation({
+        model_id: model, warehouse: "large", layout_seed: seed,
+        n_shelves: 15, safety: false,
+        seed: Math.floor(Math.random() * 100000),
+      }));
+      setPlaying(false);
+    } catch (e) { setError(String(e)); }
+  }, [modelId, layoutSeed]);
+
+  useEffect(() => { create(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const step = useCallback(async () => {
+    if (!snap || snap.done) { setPlaying(false); return; }
+    setSnap(await api.stepSimulation(snap.id));
+  }, [snap]);
 
   useEffect(() => {
-    api.health().then(() => setBackendOk(true)).catch(() => setBackendOk(false));
-    api.models().then((r) => setModels(r.models)).catch(() => {});
-    api.summary().then(setSummary).catch(() => {});
-  }, []);
+    if (!playing) return;
+    timer.current = window.setInterval(step, 1000 / speed);
+    return () => { if (timer.current) clearInterval(timer.current); };
+  }, [playing, speed, step]);
+
+  const fleet = FLEET.filter((f) => models.some((m) => m.id === f.id));
+  const active = FLEET.find((f) => f.id === modelId) ?? FLEET[0];
+  const battery = snap?.battery ?? null;
+  const mission = !snap ? "—"
+    : snap.done ? (snap.delivered ? "Delivered ✓" : "Mission failed")
+    : snap.carrying ? "Pallet Transfer" : "Parcel Pickup";
+  const status = !snap ? "Connecting"
+    : snap.done ? (snap.delivered ? "Delivered" : "Failed")
+    : playing ? "Active" : "Ready";
+  const remaining = snap?.planned_path ? Math.max(0, snap.planned_path.length - 1) : 0;
+  const traffic = snap && snap.collisions > 0 ? 0.85
+    : remaining > 14 ? 0.62 : remaining > 7 ? 0.45 : 0.28;
+  const trafficLabel = traffic > 0.75 ? "High" : traffic > 0.4 ? "Moderate" : "Low";
 
   return (
-    <div className="shell">
-      <aside>
-        <div className="brand">
-          <strong>WAREHOUSE</strong>
-          <span>INTELLIGENCE PLATFORM</span>
-          <em className={backendOk ? "ok" : "down"}>
-            {backendOk === null
-              ? "Connecting…"
-              : backendOk
-                ? "● Simulation ready"
-                : "● Backend offline"}
-          </em>
+    <div className="live-shell">
+      <header className="live-top">
+        <div className="live-logo"><span>✦</span> WarehouseMind</div>
+        <nav className="live-nav">
+          <span className="live-pill active">▣ Live View</span>
+        </nav>
+        <div className="live-top-right">
+          <span className={`live-dot ${playing ? "on" : ""}`} />
+          {status}
         </div>
-        <nav>
-          {NAV.map((item) => (
-            <button
-              key={item.id}
-              className={page === item.id ? "active" : ""}
-              onClick={() => setPage(item.id)}
-            >
-{item.label}
+      </header>
+
+      <main className="live-stage">
+        {snap ? <IsoCanvas snap={snap} />
+              : <p className="muted live-loading">Connecting… {error}</p>}
+
+        <aside className="glass fleet-panel">
+          <div className="panel-head"><strong>Robot Fleet</strong><span>{fleet.length} Robots</span></div>
+          {fleet.map((f) => (
+            <button key={f.id}
+              className={`fleet-row ${f.id === modelId ? "selected" : ""}`}
+              onClick={() => { setModelId(f.id); create(f.id); }}>
+              <span className="fleet-thumb">▣</span>
+              <span className="fleet-meta"><strong>{f.code}</strong><small>{f.name}</small></span>
+              <span className={`toggle ${f.id === modelId ? "on" : ""}`}><i /></span>
             </button>
           ))}
-        </nav>
-        <p className="muted small side-note">
-CSC-342(L) · Seed 336 · Simulation
-        </p>
-      </aside>
-      <main><div key={page} className="page-enter">
-        {backendOk === false && (
-          <p className="error">
-            Backend offline. Start it from the repo root:
-            PYTHONPATH=.:backend KERAS_BACKEND=jax .venv/bin/uvicorn
-            app.main:app --app-dir backend --port 8000
-          </p>
-        )}
-        {page === "overview" && <Overview summary={summary} models={models} />}
-        {page === "simulator" && <Simulator models={models} />}
-        {page === "agents" && <Agents models={models} />}
-        {page === "training" && <Training />}
-        {page === "planning" && <Planning />}
-        {page === "analytics" && <Analytics summary={summary} />}
-        {page === "docs" && <Docs />}
+          <div className="fleet-actions">
+            <button onClick={() => { const s = layoutSeed + 1; setLayoutSeed(s); create(modelId, s); }}>
+              New layout
+            </button>
+            <button onClick={() => create()}>New mission</button>
+          </div>
+        </aside>
+
+        <div className="right-column"><section className="robot-card">
+          <div className="robot-card-head">
+            <div><strong>{active.code}</strong><small>{active.name}</small></div>
+            <span className="active-badge"><i />{status}</span>
+          </div>
+          <div className="robot-visual">▣</div>
+          <div className="battery-row">
+            <strong>{battery === null ? "—" : `${Math.round(battery * 100)}%`}</strong>
+            <span>Battery</span>
+          </div>
+          <div className="battery-track">
+            <div style={{ width: `${(battery ?? 0) * 100}%`,
+              background: (battery ?? 1) < 0.25 ? "#F87171" : "#22C55E" }} />
+          </div>
+          <p className="mission"><small>▤ Current Mission</small>{mission}</p>
+          {snap && (
+            <p className="robot-meta">
+              ({snap.robot.join(", ")}) · step {snap.steps} · reward {snap.total_reward.toFixed(0)}
+              {" "}· collisions {snap.collisions}
+            </p>
+          )}
+        </section>
+
+        <aside className="glass status-panel">
+          <div className="panel-head"><strong>Fleet Status</strong>
+            <span className="toggle on"><i /></span></div>
+          <div className="status-row"><span>▷ Active</span><strong>{playing ? 1 : 0}</strong></div>
+          <div className="status-row"><span>❚❚ Idle</span><strong>{playing ? 0 : 1}</strong></div>
+          <div className="status-row"><span>⚡ Charging</span>
+            <strong>{snap?.event === "charging" ? 1 : 0}</strong></div>
+        </aside>
+
+        <aside className="glass traffic-panel">
+          <div className="panel-head"><strong>Traffic &amp; Zones</strong>
+            <span className="toggle on"><i /></span></div>
+          <svg viewBox="0 0 200 110" className="gauge">
+            <path d="M20 100 A80 80 0 0 1 180 100" fill="none"
+              stroke="#E3E6F2" strokeWidth="16" strokeLinecap="round" />
+            <path d="M20 100 A80 80 0 0 1 180 100" fill="none"
+              stroke="#8B7CF6" strokeWidth="16" strokeLinecap="round"
+              strokeDasharray={`${traffic * 251} 251`} />
+          </svg>
+          <div className="gauge-label"><strong>{trafficLabel}</strong><span>Traffic · {remaining} steps left</span></div>
+          {snap && snap.collisions > 0 && (
+            <p className="congestion">⚠ Congestion · {snap.collisions} collision(s)</p>
+          )}
+        </aside></div>
+
+        <div className="glass control-bar">
+          <button className="play-btn" disabled={!snap || snap.done}
+            onClick={() => setPlaying(!playing)}>
+            {playing ? "❚❚ Pause" : "▷ Play"}
+          </button>
+          <button disabled={!snap || snap.done} onClick={step}>Step</button>
+          <label>Speed
+            <input type="range" min={1} max={12} value={speed}
+              onChange={(e) => setSpeed(Number(e.target.value))} />
+            {speed}/s
+          </label>
+          <span className="floor-label">Floor 1 · Layout {layoutSeed}</span>
         </div>
+        {error && <p className="error live-error">{error}</p>}
       </main>
     </div>
   );

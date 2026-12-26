@@ -57,6 +57,16 @@ export function IsoCanvas({ snap }: { snap: Snapshot }) {
           ctx.closePath(); ctx.stroke();
         }
 
+      // Aisle guide markings along the floor border
+      ctx.strokeStyle = "rgba(56,189,248,0.55)";
+      ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+      ctx.lineDashOffset = -now / 60;
+      ctx.beginPath();
+      [iso(0.5, 0.5, 1), iso(s.width - 0.5, 0.5, 1),
+       iso(s.width - 0.5, s.height - 0.5, 1), iso(0.5, s.height - 0.5, 1)]
+        .forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+      ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+
       // Back walls with dock doors
       const wallH = tw * 0.95;
       poly([iso(0, 0), iso(s.width, 0), iso(s.width, 0, wallH), iso(0, 0, wallH)],
@@ -65,6 +75,10 @@ export function IsoCanvas({ snap }: { snap: Snapshot }) {
            "rgba(214,220,236,0.85)");
       ctx.strokeStyle = "rgba(150,160,190,0.5)";
       ctx.strokeRect(0, 0, 0, 0);
+      for (let wx = 0.6; wx < 6.6; wx += 1.5) {
+        poly([iso(wx, 0), iso(wx + 1, 0), iso(wx + 1, 0, wallH * 0.62),
+              iso(wx, 0, wallH * 0.62)], "rgba(186,225,250,0.75)");
+      }
       for (const [dx, label] of [[7.4, "A1"], [8.8, "A2"]] as const) {
         poly([iso(dx, 0), iso(dx + 1.1, 0), iso(dx + 1.1, 0, wallH * 0.72),
               iso(dx, 0, wallH * 0.72)], "#B9C1D6");
@@ -116,7 +130,19 @@ export function IsoCanvas({ snap }: { snap: Snapshot }) {
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
           }
-          box(x + 0.24, y + 0.24, 0.52, 0.52, h + tw * 0.13, "#F4F1E8", "#DCD4C2", "#EAE3D3");
+          const tones = [["#F4F1E8", "#DCD4C2", "#EAE3D3"],
+                         ["#EEF2F7", "#CBD6E4", "#DCE5F0"],
+                         ["#F7EFE4", "#E3D2B8", "#EFE0C9"]];
+          const tone = tones[(x * 7 + y * 13) % 3];
+          box(x + 0.2, y + 0.2, 0.6, 0.6, h + tw * (0.1 + ((x + y) % 3) * 0.045),
+              tone[0], tone[1], tone[2]);
+          ctx.strokeStyle = "rgba(100,112,148,0.65)";
+          ctx.lineWidth = 2.4;
+          for (const [ux, uy] of [[x + 0.08, y + 0.92], [x + 0.92, y + 0.92]] as const) {
+            const [ax, ay] = iso(ux, uy);
+            const [bx, by] = iso(ux, uy, h);
+            ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+          }
         }});
       }
 

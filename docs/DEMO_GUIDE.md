@@ -31,3 +31,5 @@ Terminal alternative: `python demo_live.py --episodes 3` and
 
 This is a simulation. No claim of physical-robot or real-warehouse readiness
 is made; see LIMITATIONS.md.
+
+The dashboard uses a clean white enterprise interface; the demo GIF uses the same palette.

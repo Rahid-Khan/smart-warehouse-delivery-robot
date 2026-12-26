@@ -20,3 +20,5 @@
    training laboratory; experiment registry.
 10. **Limitations & future work** — simulation only, bounded randomization,
     single advanced seed, dynamic obstacles / multi-robot next.
+
+Final release: white enterprise UI, backend-driven metrics, regenerated demo/figures — see `docs/FINAL_RELEASE_CHECKLIST.md`.

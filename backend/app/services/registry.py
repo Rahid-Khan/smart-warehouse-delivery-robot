@@ -22,10 +22,18 @@ class ModelRegistry:
     def __init__(self, root: str = ROOT):
         self.root = root
         self._agents = {}
-        self.results = _load_json(os.path.join(root, "results",
+        self.refresh()
+
+    def refresh(self):
+        """Reload measured metrics from the results files.
+
+        Called explicitly by request handlers instead of re-running
+        __init__, so cached agent instances survive a refresh.
+        """
+        self.results = _load_json(os.path.join(self.root, "results",
                                                "results.json"))
         self.advanced = _load_json(os.path.join(
-            root, "results", "advanced_results.json"))
+            self.root, "results", "advanced_results.json"))
 
     def list_models(self) -> list[dict]:
         r, adv = self.results, self.advanced

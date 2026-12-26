@@ -15,29 +15,37 @@ export default function App() {
   const [modelId, setModelId] = useState("dqn-original");
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(4);
+  const [safety, setSafety] = useState(true);
+  const [logs, setLogs] = useState<string[]>([]);
   const [layoutSeed, setLayoutSeed] = useState(336);
   const [error, setError] = useState("");
   const timer = useRef<number | null>(null);
 
   useEffect(() => { api.models().then((r) => setModels(r.models)).catch(() => {}); }, []);
 
-  const create = useCallback(async (model = modelId, seed = layoutSeed) => {
+  const create = useCallback(async (model = modelId, seed = layoutSeed, safe = safety) => {
     setError("");
     try {
       setSnap(await api.createSimulation({
         model_id: model, warehouse: "large", layout_seed: seed,
-        n_shelves: 15, safety: false,
+        n_shelves: 15, safety: safe,
         seed: Math.floor(Math.random() * 100000),
       }));
       setPlaying(false);
     } catch (e) { setError(String(e)); }
-  }, [modelId, layoutSeed]);
+  }, [modelId, layoutSeed, safety]);
 
   useEffect(() => { create(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const step = useCallback(async () => {
     if (!snap || snap.done) { setPlaying(false); return; }
-    setSnap(await api.stepSimulation(snap.id));
+    const next = await api.stepSimulation(snap.id);
+    setSnap(next);
+    const time = new Date().toLocaleTimeString("en-GB");
+    const note = next.event !== "step"
+      ? `${time} · ${next.event} · (${next.robot.join(", ")})`
+      : `${time} · ${next.last_action ?? "move"} → (${next.robot.join(", ")}) · battery ${Math.round((next.battery ?? 0) * 100)}%`;
+    setLogs((prev) => [note, ...prev].slice(0, 7));
   }, [snap]);
 
   useEffect(() => {
@@ -63,7 +71,15 @@ export default function App() {
   return (
     <div className="live-shell">
       <header className="live-top">
-        <div className="live-logo"><span>✦</span> WarehouseMind</div>
+        <div className="live-logo">
+          <svg className="logo-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#17102E"/>
+            <path d="M10 29 L22 13 L34 29" fill="none" stroke="#8B7CF6" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/>
+            <circle cx="22" cy="29" r="3.6" fill="#38BDF8"/>
+            <path d="M14 34 H30" stroke="#fff" strokeWidth="3" strokeLinecap="round"/>
+          </svg>
+          WarehouseMind
+        </div>
         <nav className="live-nav">
           <span className="live-pill active">▣ Live View</span>
         </nav>
@@ -82,12 +98,19 @@ export default function App() {
           {fleet.map((f) => (
             <button key={f.id}
               className={`fleet-row ${f.id === modelId ? "selected" : ""}`}
-              onClick={() => { setModelId(f.id); create(f.id); }}>
+              onClick={() => { setModelId(f.id); setLogs([]); create(f.id); }}>
               <span className="fleet-thumb">▣</span>
-              <span className="fleet-meta"><strong>{f.code}</strong><small>{f.name}</small></span>
+              <span className="fleet-meta"><strong>{f.code}</strong>
+                <small>{f.name} · {models.find((m) => m.id === f.id)?.success_rate != null
+                  ? `${(models.find((m) => m.id === f.id)!.success_rate! * 100).toFixed(1)}% success`
+                  : ""}</small></span>
               <span className={`toggle ${f.id === modelId ? "on" : ""}`}><i /></span>
             </button>
           ))}
+          <button className="safety-row" onClick={() => { setSafety(!safety); setLogs([]); create(modelId, layoutSeed, !safety); }}>
+            <span>🛡 Safety assist<small>collision veto · loop recovery · battery rescue</small></span>
+            <span className={`toggle ${safety ? "on" : ""}`}><i /></span>
+          </button>
           <div className="fleet-actions">
             <button onClick={() => { const s = layoutSeed + 1; setLayoutSeed(s); create(modelId, s); }}>
               New layout
@@ -111,6 +134,12 @@ export default function App() {
               background: (battery ?? 1) < 0.25 ? "#F87171" : "#22C55E" }} />
           </div>
           <p className="mission"><small>▤ Current Mission</small>{mission}</p>
+          <p className="robot-meta">
+            Measured success {models.find((m) => m.id === modelId)?.success_rate != null
+              ? `${(models.find((m) => m.id === modelId)!.success_rate! * 100).toFixed(1)}%`
+              : "—"}
+            {snap ? ` · safety interventions ${snap.safety.interventions}` : ""}
+          </p>
           {snap && (
             <p className="robot-meta">
               ({snap.robot.join(", ")}) · step {snap.steps} · reward {snap.total_reward.toFixed(0)}
@@ -143,6 +172,13 @@ export default function App() {
             <p className="congestion">⚠ Congestion · {snap.collisions} collision(s)</p>
           )}
         </aside></div>
+
+        <aside className="glass logs-panel">
+          <div className="panel-head"><strong>Live Logs</strong><span>{logs.length} events</span></div>
+          {logs.length === 0
+            ? <p className="log-line muted">Press Play — robot events appear here.</p>
+            : logs.map((line, i) => <p key={i} className="log-line">{line}</p>)}
+        </aside>
 
         <div className="glass control-bar">
           <button className="play-btn" disabled={!snap || snap.done}

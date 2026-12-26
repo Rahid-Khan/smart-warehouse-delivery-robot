@@ -58,7 +58,7 @@ generalization (99.5% → 63.5% with 3 new shelves). Identical-suite results
 are in `docs/EXPERIMENTS.md` and `results/advanced_results.json`; historical
 assignment benchmarks above are unchanged.
 
-**Dashboard:** Overview · Simulator (live tracking, Q-values, guided scenarios) · Agents · Training · Path Planning · Analytics · Documentation.
+**Dashboard:** one FleetMind-style live page — isometric warehouse, robot fleet panel, live AMR tracking, battery/mission card, fleet status and traffic gauge.
 
 ```bash
 .venv/bin/pip install -r backend/requirements.txt

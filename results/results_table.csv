@@ -1,0 +1,7 @@
+Method,Warehouse,Success rate (%),Collisions per episode,Mean steps
+Random agent,Small,2.0,26.77,99.2
+Q-learning,Small,100.0,0.0,14.0
+Random agent,Large,2.0,10.79,51.1
+DQN (mean of 3 seeds),Large,98.0,0.0,17.2
+Double DQN (mean of 3 seeds),Large,97.2,0.0,17.3
+"Best model, 3 new shelves",Large,63.5,0.0,29.3

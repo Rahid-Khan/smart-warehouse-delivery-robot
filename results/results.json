@@ -1,0 +1,134 @@
+{
+  "seed_S": 336,
+  "registration_no": "15336",
+  "dqn_episodes_per_run": 3000,
+  "eval_episodes": 200,
+  "eval_seed_start": 50000,
+  "q_learning": {
+    "greedy_100": {
+      "success_rate": 1.0,
+      "mean_steps": 14.0,
+      "mean_collisions": 0.0,
+      "mean_return": 18.0
+    },
+    "random_start_100": {
+      "success_rate": 1.0,
+      "mean_steps": 12.56,
+      "mean_collisions": 0.0,
+      "mean_return": 19.44
+    },
+    "train_success_last_500": 1.0
+  },
+  "optimal_bfs_mean_steps": 15.86,
+  "random_small": {
+    "success_rate": 0.02,
+    "mean_steps": 99.18,
+    "mean_collisions": 26.77,
+    "episodes": 100
+  },
+  "random_large": {
+    "success_rate": 0.02,
+    "mean_steps": 51.095,
+    "mean_collisions": 10.795,
+    "episodes": 200
+  },
+  "DQN": {
+    "per_seed": {
+      "336": {
+        "success_rate": 0.96,
+        "mean_steps": 17.675,
+        "mean_collisions": 0.0,
+        "mean_return": 12.56,
+        "episodes": 200
+      },
+      "337": {
+        "success_rate": 0.985,
+        "mean_steps": 16.475,
+        "mean_collisions": 0.0,
+        "mean_return": 14.87,
+        "episodes": 200
+      },
+      "338": {
+        "success_rate": 0.995,
+        "mean_steps": 17.41,
+        "mean_collisions": 0.0,
+        "mean_return": 14.39,
+        "episodes": 200
+      }
+    },
+    "mean": {
+      "success_rate": 0.98,
+      "mean_steps": 17.186666666666667,
+      "mean_collisions": 0.0,
+      "mean_return": 13.94
+    },
+    "success_rate_std": 0.014719601443879758
+  },
+  "Double DQN": {
+    "per_seed": {
+      "336": {
+        "success_rate": 0.96,
+        "mean_steps": 17.54,
+        "mean_collisions": 0.0,
+        "mean_return": 12.86,
+        "episodes": 200
+      },
+      "337": {
+        "success_rate": 0.975,
+        "mean_steps": 17.345,
+        "mean_collisions": 0.0,
+        "mean_return": 13.6,
+        "episodes": 200
+      },
+      "338": {
+        "success_rate": 0.98,
+        "mean_steps": 16.875,
+        "mean_collisions": 0.0,
+        "mean_return": 14.325,
+        "episodes": 200
+      }
+    },
+    "mean": {
+      "success_rate": 0.9716666666666667,
+      "mean_steps": 17.253333333333334,
+      "mean_collisions": 0.0,
+      "mean_return": 13.594999999999999
+    },
+    "success_rate_std": 0.008498365855987981
+  },
+  "best_model": {
+    "method": "DQN",
+    "seed": 338,
+    "evaluation": {
+      "success_rate": 0.995,
+      "mean_steps": 17.41,
+      "mean_collisions": 0.0,
+      "mean_return": 14.39,
+      "episodes": 200
+    },
+    "feature_kind": "enhanced",
+    "state_size": 21
+  },
+  "ablation_base_state": {
+    "success_rate": 0.0,
+    "mean_steps": 50.0,
+    "mean_collisions": 0.0,
+    "mean_return": -68.505,
+    "episodes": 200
+  },
+  "ablation_no_pickup_reward": {
+    "success_rate": 0.975,
+    "mean_steps": 17.03,
+    "mean_collisions": 0.0,
+    "mean_return": 3.97,
+    "episodes": 200
+  },
+  "stress_test_3_extra_shelves": {
+    "success_rate": 0.635,
+    "mean_steps": 29.265,
+    "mean_collisions": 0.0,
+    "mean_return": -15.275,
+    "episodes": 200
+  },
+  "runtime_minutes": 26.5
+}

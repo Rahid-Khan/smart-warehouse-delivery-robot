@@ -1,0 +1,129 @@
+== Stage 2: tabular Q-learning (small 6x6) ==
+Q-learning greedy 100: {'success_rate': 1.0, 'mean_steps': 14.0, 'mean_collisions': 0.0, 'mean_return': 18.0}
+BFS optimal mean steps: 15.86
+== Random-agent baselines ==
+{'success_rate': 0.02, 'mean_steps': 99.18, 'mean_collisions': 26.77, 'episodes': 100} {'success_rate': 0.02, 'mean_steps': 51.095, 'mean_collisions': 10.795, 'episodes': 200}
+== Stage 3: DQN, seed 336 ==
+[DQN seed 336] episode 250/3000 grid=6x6 eps=0.88 success=29.6% return=-98.2 steps=50.1
+[DQN seed 336] episode 500/3000 grid=6x6 eps=0.76 success=61.2% return=-57.5 steps=41.3
+[DQN seed 336] episode 750/3000 grid=8x8 eps=0.64 success=61.2% return=-49.1 steps=38.3
+[DQN seed 336] episode 1000/3000 grid=8x8 eps=0.53 success=75.6% return=-32.2 steps=34.1
+[DQN seed 336] episode 1250/3000 grid=10x10 eps=0.41 success=90.0% return=-13.4 steps=28.4
+[DQN seed 336] episode 1500/3000 grid=10x10 eps=0.29 success=88.4% return=-8.8 steps=29.0
+[DQN seed 336] episode 1750/3000 grid=10x10 eps=0.17 success=92.8% return=2.0 steps=23.3
+[DQN seed 336] episode 2000/3000 grid=10x10 eps=0.05 success=95.2% return=8.5 steps=20.1
+[DQN seed 336] episode 2250/3000 grid=10x10 eps=0.05 success=100.0% return=13.7 steps=17.6
+[DQN seed 336] episode 2500/3000 grid=10x10 eps=0.05 success=97.2% return=11.8 steps=18.2
+[DQN seed 336] episode 2750/3000 grid=10x10 eps=0.05 success=97.2% return=12.2 steps=18.0
+[DQN seed 336] episode 3000/3000 grid=10x10 eps=0.05 success=98.4% return=13.4 steps=17.3
+DQN seed 336 eval: {'success_rate': 0.96, 'mean_steps': 17.675, 'mean_collisions': 0.0, 'mean_return': 12.56, 'episodes': 200}
+== Stage 3: DQN, seed 337 ==
+[DQN seed 337] episode 250/3000 grid=6x6 eps=0.88 success=26.4% return=-100.9 steps=50.3
+[DQN seed 337] episode 500/3000 grid=6x6 eps=0.76 success=59.2% return=-57.3 steps=40.5
+[DQN seed 337] episode 750/3000 grid=8x8 eps=0.64 success=66.0% return=-43.9 steps=37.4
+[DQN seed 337] episode 1000/3000 grid=8x8 eps=0.53 success=74.4% return=-34.1 steps=35.1
+[DQN seed 337] episode 1250/3000 grid=10x10 eps=0.41 success=83.6% return=-18.2 steps=30.2
+[DQN seed 337] episode 1500/3000 grid=10x10 eps=0.29 success=92.0% return=-5.5 steps=27.2
+[DQN seed 337] episode 1750/3000 grid=10x10 eps=0.17 success=89.6% return=-1.4 steps=24.7
+[DQN seed 337] episode 2000/3000 grid=10x10 eps=0.05 success=93.2% return=6.2 steps=21.4
+[DQN seed 337] episode 2250/3000 grid=10x10 eps=0.05 success=93.2% return=8.2 steps=20.3
+[DQN seed 337] episode 2500/3000 grid=10x10 eps=0.05 success=96.8% return=12.1 steps=17.7
+[DQN seed 337] episode 2750/3000 grid=10x10 eps=0.05 success=97.2% return=11.8 steps=18.4
+[DQN seed 337] episode 3000/3000 grid=10x10 eps=0.05 success=98.0% return=13.4 steps=17.2
+DQN seed 337 eval: {'success_rate': 0.985, 'mean_steps': 16.475, 'mean_collisions': 0.0, 'mean_return': 14.87, 'episodes': 200}
+== Stage 3: DQN, seed 338 ==
+[DQN seed 338] episode 250/3000 grid=6x6 eps=0.88 success=28.0% return=-106.6 steps=53.3
+[DQN seed 338] episode 500/3000 grid=6x6 eps=0.76 success=59.6% return=-62.2 steps=44.1
+[DQN seed 338] episode 750/3000 grid=8x8 eps=0.64 success=68.4% return=-42.5 steps=37.8
+[DQN seed 338] episode 1000/3000 grid=8x8 eps=0.53 success=81.2% return=-30.0 steps=34.0
+[DQN seed 338] episode 1250/3000 grid=10x10 eps=0.41 success=88.8% return=-13.1 steps=28.6
+[DQN seed 338] episode 1500/3000 grid=10x10 eps=0.29 success=89.2% return=-8.3 steps=28.1
+[DQN seed 338] episode 1750/3000 grid=10x10 eps=0.17 success=91.2% return=0.8 steps=23.6
+[DQN seed 338] episode 2000/3000 grid=10x10 eps=0.05 success=94.4% return=7.9 steps=20.0
+[DQN seed 338] episode 2250/3000 grid=10x10 eps=0.05 success=94.0% return=9.1 steps=19.5
+[DQN seed 338] episode 2500/3000 grid=10x10 eps=0.05 success=96.0% return=11.8 steps=17.8
+[DQN seed 338] episode 2750/3000 grid=10x10 eps=0.05 success=96.4% return=11.6 steps=18.2
+[DQN seed 338] episode 3000/3000 grid=10x10 eps=0.05 success=98.8% return=13.6 steps=17.3
+DQN seed 338 eval: {'success_rate': 0.995, 'mean_steps': 17.41, 'mean_collisions': 0.0, 'mean_return': 14.39, 'episodes': 200}
+== Stage 3: Double DQN, seed 336 ==
+[Double DQN seed 336] episode 250/3000 grid=6x6 eps=0.88 success=27.6% return=-104.2 steps=52.5
+[Double DQN seed 336] episode 500/3000 grid=6x6 eps=0.76 success=58.8% return=-61.4 steps=42.6
+[Double DQN seed 336] episode 750/3000 grid=8x8 eps=0.64 success=59.6% return=-49.7 steps=39.2
+[Double DQN seed 336] episode 1000/3000 grid=8x8 eps=0.53 success=76.0% return=-34.5 steps=35.2
+[Double DQN seed 336] episode 1250/3000 grid=10x10 eps=0.41 success=88.0% return=-12.0 steps=28.2
+[Double DQN seed 336] episode 1500/3000 grid=10x10 eps=0.29 success=93.6% return=-5.7 steps=27.8
+[Double DQN seed 336] episode 1750/3000 grid=10x10 eps=0.17 success=96.4% return=3.1 steps=23.7
+[Double DQN seed 336] episode 2000/3000 grid=10x10 eps=0.05 success=91.6% return=5.4 steps=21.5
+[Double DQN seed 336] episode 2250/3000 grid=10x10 eps=0.05 success=95.6% return=10.6 steps=18.9
+[Double DQN seed 336] episode 2500/3000 grid=10x10 eps=0.05 success=97.6% return=11.7 steps=18.6
+[Double DQN seed 336] episode 2750/3000 grid=10x10 eps=0.05 success=99.2% return=13.4 steps=17.7
+[Double DQN seed 336] episode 3000/3000 grid=10x10 eps=0.05 success=99.2% return=14.2 steps=17.0
+Double DQN seed 336 eval: {'success_rate': 0.96, 'mean_steps': 17.54, 'mean_collisions': 0.0, 'mean_return': 12.86, 'episodes': 200}
+== Stage 3: Double DQN, seed 337 ==
+[Double DQN seed 337] episode 250/3000 grid=6x6 eps=0.88 success=29.6% return=-98.9 steps=50.2
+[Double DQN seed 337] episode 500/3000 grid=6x6 eps=0.76 success=61.6% return=-57.1 steps=41.2
+[Double DQN seed 337] episode 750/3000 grid=8x8 eps=0.64 success=67.6% return=-45.8 steps=38.7
+[Double DQN seed 337] episode 1000/3000 grid=8x8 eps=0.53 success=75.2% return=-32.8 steps=34.4
+[Double DQN seed 337] episode 1250/3000 grid=10x10 eps=0.41 success=82.0% return=-19.0 steps=30.5
+[Double DQN seed 337] episode 1500/3000 grid=10x10 eps=0.29 success=87.6% return=-7.6 steps=27.2
+[Double DQN seed 337] episode 1750/3000 grid=10x10 eps=0.17 success=90.4% return=-1.3 steps=25.2
+[Double DQN seed 337] episode 2000/3000 grid=10x10 eps=0.05 success=93.2% return=5.8 steps=21.7
+[Double DQN seed 337] episode 2250/3000 grid=10x10 eps=0.05 success=94.0% return=9.8 steps=19.1
+[Double DQN seed 337] episode 2500/3000 grid=10x10 eps=0.05 success=96.4% return=12.0 steps=17.9
+[Double DQN seed 337] episode 2750/3000 grid=10x10 eps=0.05 success=99.2% return=13.3 steps=17.9
+[Double DQN seed 337] episode 3000/3000 grid=10x10 eps=0.05 success=98.8% return=13.5 steps=17.2
+Double DQN seed 337 eval: {'success_rate': 0.975, 'mean_steps': 17.345, 'mean_collisions': 0.0, 'mean_return': 13.6, 'episodes': 200}
+== Stage 3: Double DQN, seed 338 ==
+[Double DQN seed 338] episode 250/3000 grid=6x6 eps=0.88 success=31.2% return=-101.7 steps=51.3
+[Double DQN seed 338] episode 500/3000 grid=6x6 eps=0.76 success=54.4% return=-63.8 steps=43.1
+[Double DQN seed 338] episode 750/3000 grid=8x8 eps=0.64 success=66.8% return=-45.1 steps=37.7
+[Double DQN seed 338] episode 1000/3000 grid=8x8 eps=0.53 success=76.0% return=-34.8 steps=36.0
+[Double DQN seed 338] episode 1250/3000 grid=10x10 eps=0.41 success=90.4% return=-13.0 steps=28.8
+[Double DQN seed 338] episode 1500/3000 grid=10x10 eps=0.29 success=90.0% return=-7.1 steps=28.2
+[Double DQN seed 338] episode 1750/3000 grid=10x10 eps=0.17 success=92.4% return=1.4 steps=23.8
+[Double DQN seed 338] episode 2000/3000 grid=10x10 eps=0.05 success=91.6% return=6.0 steps=21.0
+[Double DQN seed 338] episode 2250/3000 grid=10x10 eps=0.05 success=92.0% return=7.2 steps=20.3
+[Double DQN seed 338] episode 2500/3000 grid=10x10 eps=0.05 success=98.0% return=12.8 steps=17.8
+[Double DQN seed 338] episode 2750/3000 grid=10x10 eps=0.05 success=99.2% return=13.4 steps=17.7
+[Double DQN seed 338] episode 3000/3000 grid=10x10 eps=0.05 success=98.0% return=13.6 steps=17.1
+Double DQN seed 338 eval: {'success_rate': 0.98, 'mean_steps': 16.875, 'mean_collisions': 0.0, 'mean_return': 14.325, 'episodes': 200}
+Best model: {'method': 'DQN', 'seed': 338, 'evaluation': {'success_rate': 0.995, 'mean_steps': 17.41, 'mean_collisions': 0.0, 'mean_return': 14.39, 'episodes': 200}, 'feature_kind': 'enhanced', 'state_size': 21}
+== Stage 4a: base 8-value state (no enhancement), Double DQN, seed 336 ==
+[Double DQN base-state seed 336] episode 250/3000 grid=6x6 eps=0.88 success=18.8% return=-112.9 steps=55.2
+[Double DQN base-state seed 336] episode 500/3000 grid=6x6 eps=0.76 success=30.0% return=-93.3 steps=54.6
+[Double DQN base-state seed 336] episode 750/3000 grid=8x8 eps=0.64 success=14.8% return=-97.3 steps=50.2
+[Double DQN base-state seed 336] episode 1000/3000 grid=8x8 eps=0.53 success=4.8% return=-97.8 steps=50.5
+[Double DQN base-state seed 336] episode 1250/3000 grid=10x10 eps=0.41 success=6.4% return=-86.4 steps=48.9
+[Double DQN base-state seed 336] episode 1500/3000 grid=10x10 eps=0.29 success=4.0% return=-78.7 steps=49.7
+[Double DQN base-state seed 336] episode 1750/3000 grid=10x10 eps=0.17 success=3.2% return=-74.1 steps=50.7
+[Double DQN base-state seed 336] episode 2000/3000 grid=10x10 eps=0.05 success=2.4% return=-70.6 steps=49.9
+[Double DQN base-state seed 336] episode 2250/3000 grid=10x10 eps=0.05 success=4.0% return=-65.9 steps=49.1
+[Double DQN base-state seed 336] episode 2500/3000 grid=10x10 eps=0.05 success=0.4% return=-69.0 steps=50.1
+[Double DQN base-state seed 336] episode 2750/3000 grid=10x10 eps=0.05 success=2.0% return=-68.0 steps=50.2
+[Double DQN base-state seed 336] episode 3000/3000 grid=10x10 eps=0.05 success=0.4% return=-69.1 steps=50.8
+Base-state eval: {'success_rate': 0.0, 'mean_steps': 50.0, 'mean_collisions': 0.0, 'mean_return': -68.505, 'episodes': 200}
+== Stage 4b: pickup reward removed (+10 -> 0), Double DQN, seed 336 ==
+[Double DQN no-pickup-reward seed 336] episode 250/3000 grid=6x6 eps=0.88 success=28.0% return=-110.7 steps=52.6
+[Double DQN no-pickup-reward seed 336] episode 500/3000 grid=6x6 eps=0.76 success=60.0% return=-67.7 steps=42.0
+[Double DQN no-pickup-reward seed 336] episode 750/3000 grid=8x8 eps=0.64 success=61.6% return=-56.0 steps=38.1
+[Double DQN no-pickup-reward seed 336] episode 1000/3000 grid=8x8 eps=0.53 success=72.4% return=-44.7 steps=35.3
+[Double DQN no-pickup-reward seed 336] episode 1250/3000 grid=10x10 eps=0.41 success=92.4% return=-19.4 steps=27.4
+[Double DQN no-pickup-reward seed 336] episode 1500/3000 grid=10x10 eps=0.29 success=91.2% return=-16.8 steps=28.2
+[Double DQN no-pickup-reward seed 336] episode 1750/3000 grid=10x10 eps=0.17 success=92.0% return=-9.4 steps=24.6
+[Double DQN no-pickup-reward seed 336] episode 2000/3000 grid=10x10 eps=0.05 success=94.0% return=-2.5 steps=20.6
+[Double DQN no-pickup-reward seed 336] episode 2250/3000 grid=10x10 eps=0.05 success=93.6% return=-0.4 steps=19.2
+[Double DQN no-pickup-reward seed 336] episode 2500/3000 grid=10x10 eps=0.05 success=96.4% return=0.8 steps=19.0
+[Double DQN no-pickup-reward seed 336] episode 2750/3000 grid=10x10 eps=0.05 success=98.4% return=3.3 steps=17.5
+[Double DQN no-pickup-reward seed 336] episode 3000/3000 grid=10x10 eps=0.05 success=97.2% return=2.6 steps=17.6
+No-pickup-reward eval: {'success_rate': 0.975, 'mean_steps': 17.03, 'mean_collisions': 0.0, 'mean_return': 3.97, 'episodes': 200}
+== Stage 4c: stress test, best model + 3 new shelves, no retraining ==
+Stress eval: {'success_rate': 0.635, 'mean_steps': 29.265, 'mean_collisions': 0.0, 'mean_return': -15.275, 'episodes': 200}
+
+Results table:
+  Random agent                       Small success   2.0%  collisions 26.77  steps 99.2
+  Q-learning                         Small success 100.0%  collisions 0.00  steps 14.0
+  Random agent                       Large success   2.0%  collisions 10.79  steps 51.1
+  DQN (mean of 3 seeds)              Large success  98.0%  collisions 0.00  steps 17.2
+  Double DQN (mean of 3 seeds)       Large success  97.2%  collisions 0.00  steps 17.3
+  Best model, 3 new shelves          Large success  63.5%  collisions 0.00  steps 29.3
+Done in 26.5 minutes.

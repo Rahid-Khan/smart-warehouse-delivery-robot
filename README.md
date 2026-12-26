@@ -37,7 +37,45 @@ Ablations (Double DQN, seed 336): base 8-value state **0.0%** success vs
 pickup reward turned out not to be needed once the state and curriculum
 were fixed, while the enhanced state was decisive.
 
-## How to run
+## Warehouse Intelligence Platform (upgrade)
+
+The assignment above is preserved exactly. On top of it, the project now
+also runs as an interactive **autonomous warehouse robotics simulation
+platform**: a FastAPI backend wrapping the same Python/Gymnasium engine,
+and a React + TypeScript operations dashboard.
+
+![Interactive warehouse simulator](docs/screenshots/simulator.png)
+
+**Advanced agent.** Dueling Double DQN + Prioritized Experience Replay +
+3-step returns, trained with **domain randomization** (random valid shelf
+layouts, starts and battery levels) and validation-based best-checkpoint
+selection. It targets the original model's measured weakness: layout
+generalization (99.5% → 63.5% with 3 new shelves). Identical-suite results
+are in `docs/EXPERIMENTS.md` and `results/advanced_results.json`; historical
+assignment benchmarks above are unchanged.
+
+**Dashboard pages:** Executive Overview · Interactive Warehouse Simulator
+(live Q-values, battery feasibility, BFS reference path, guided demo
+scenarios, movable pickup/drop) · AI Agent Laboratory · Training Laboratory
+(genuine live training with pause/resume/cancel) · Path Planning
+(BFS/A* vs learned policies) · Experiment Analytics (JSON/CSV export) ·
+Model Management · Technical Documentation.
+
+```bash
+.venv/bin/pip install -r backend/requirements.txt
+PYTHONPATH=.:backend KERAS_BACKEND=jax \
+  .venv/bin/uvicorn app.main:app --app-dir backend --port 8000
+cd frontend && npm install && npm run dev    # http://localhost:5173
+```
+
+Tests: `PYTHONPATH=.:backend KERAS_BACKEND=jax .venv/bin/python -m pytest
+backend/tests -q` and `python tests/test_env.py`.
+Docs: `docs/ARCHITECTURE.md`, `docs/AGENT_DESIGN.md`,
+`docs/TRAINING_PIPELINE.md`, `docs/API_REFERENCE.md`,
+`docs/EXPERIMENTS.md`, `docs/DEMO_GUIDE.md`, `docs/LIMITATIONS.md`.
+
+
+## How to run (original assignment)
 
 ```bash
 pip install -r requirements.txt
@@ -74,6 +112,10 @@ Or open `Smart_Warehouse_Delivery_Robot.ipynb` and run it top to bottom.
 | `results/` | `results.json`, `results_table.csv`, `histories.json`, all plots. |
 | `demo/demo.gif` | Demonstration animation. |
 | `report/` | 5–6 page PDF report + its editable source. |
+| `backend/app/` | Platform backend: FastAPI API, advanced agent, domain randomization, planners/safety, training jobs, experiment store. |
+| `frontend/src/` | React + TypeScript dashboard (Canvas warehouse simulator). |
+| `experiments/train_advanced.py` | Advanced-agent training + identical-suite evaluation. |
+| `docs/` | Architecture, audit, roadmap, agent/training/API/experiment/demo/limitations docs + screenshots. |
 
 ## Design decisions (exactly as specified, plus the two allowed improvements)
 

@@ -135,7 +135,7 @@ class DQNAgent:
 
 
 def make_feature_fn(kind: str):
-    """'base' = brief's 8 scaled values; 'enhanced' = 15 values (see env file)."""
+    """'base' = brief's 8 scaled values; 'enhanced' = 21 values (see env file)."""
     if kind == "base":
         return lambda obs, env: base_features(obs, env.width), 8
     if kind == "enhanced":

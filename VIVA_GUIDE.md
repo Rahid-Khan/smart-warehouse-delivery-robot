@@ -215,3 +215,30 @@ from the same few random episodes.
   replay buffer, DQN/Double DQN and evaluation are implemented in this
   project from the brief. Gymnasium/Keras provide the Env API and network
   layers only.
+
+## Platform upgrade (after the assignment)
+
+**What was added?** The original assignment is unchanged. On top of it: an
+advanced agent (Dueling Double DQN + prioritized replay + 3-step returns)
+trained with domain randomization, a FastAPI backend, and a React dashboard
+with a live warehouse simulator, training laboratory, path-planning
+comparison, and experiment analytics.
+
+**Why domain randomization?** The original model memorized one shelf layout:
+99.5% success normally, 63.5% with 3 new shelves. Training across many
+random valid layouts (plus random starts/battery) teaches navigation
+instead of one map. Training, validation, and final-test layouts are
+disjoint seed ranges, and the best checkpoint is selected on validation —
+never on the final test set.
+
+**Dueling / PER / n-step in one line each.** Dueling separates state value
+from action advantage. Prioritized replay replays surprising transitions
+(high TD error) more often, with importance weights correcting the bias.
+3-step returns propagate sparse rewards faster than 1-step targets.
+
+**Is BFS cheating?** No — BFS/A* are shown only as a reference optimum.
+Learned-policy results never use the planner; the optional safety layer
+only vetoes certain collisions and reports every intervention.
+
+**How do I run the platform?** Backend uvicorn on port 8000, frontend
+`npm run dev` on 5173 (exact commands in README / docs/DEMO_GUIDE.md).

@@ -168,13 +168,35 @@ class _WarehouseBase(gym.Env):
         return not (0 <= x < self.width and 0 <= y < self.height) \
             or (x, y) in self.shelves
 
+    def _validate_cell(self, name: str, cell) -> tuple:
+        """Validate a scenario-override cell (robot / pickup / drop).
+
+        Overrides come from the live demo, the dashboard, and scenario
+        suites, so invalid cells must fail loudly here instead of silently
+        corrupting an episode.
+        """
+        try:
+            x, y = int(cell[0]), int(cell[1])
+        except (TypeError, ValueError, IndexError) as exc:
+            raise ValueError(f"{name} cell {cell!r} is not an (x, y) pair") from exc
+        if not (0 <= x < self.width and 0 <= y < self.height):
+            raise ValueError(
+                f"{name} cell {(x, y)} is outside the "
+                f"{self.width}x{self.height} warehouse")
+        if (x, y) in self.shelves:
+            raise ValueError(f"{name} cell {(x, y)} is inside a shelf")
+        return (x, y)
+
     # ------------------------------------------------------------- gym API
     def reset(self, *, seed: Optional[int] = None, options: Optional[dict] = None):
         super().reset(seed=seed)
         options = options or {}
-        self._robot = tuple(options.get("robot", self.start_cell))
+        self._robot = self._validate_cell(
+            "robot", options.get("robot", self.start_cell))
         self._carrying = bool(options.get("carrying", False))
         self._battery = float(options.get("battery", 1.0))
+        if not 0.0 < self._battery <= 1.0:
+            raise ValueError(f"battery must be in (0, 1], got {self._battery}")
         self._steps = 0
         self._collisions = 0
 
@@ -186,17 +208,27 @@ class _WarehouseBase(gym.Env):
                 taken.add(self.charger_cell)
             free = [c for c in self.free_cells() if c not in taken]
             if "pickup" in options:
-                self._pickup = tuple(options["pickup"])
+                self._pickup = self._validate_cell("pickup", options["pickup"])
             else:
                 self._pickup = free[int(self.np_random.integers(len(free)))]
             if "drop" in options:
-                self._drop = tuple(options["drop"])
+                self._drop = self._validate_cell("drop", options["drop"])
             else:
                 rest = [c for c in free if c != self._pickup]
                 self._drop = rest[int(self.np_random.integers(len(rest)))]
         else:
-            self._pickup = tuple(options.get("pickup", self.fixed_pickup))
-            self._drop = tuple(options.get("drop", self.fixed_drop))
+            self._pickup = self._validate_cell(
+                "pickup", options.get("pickup", self.fixed_pickup))
+            self._drop = self._validate_cell(
+                "drop", options.get("drop", self.fixed_drop))
+
+        if self._pickup == self._drop:
+            raise ValueError("pickup and drop cells must be different")
+        if self.charger_cell and self.charger_cell in (self._pickup, self._drop):
+            raise ValueError("pickup/drop cannot be on the charger cell")
+        if not self._carrying and self._robot == self._pickup:
+            raise ValueError("robot cannot start on the pickup cell "
+                             "without carrying the parcel")
 
         return self._observation(), self._info(event="reset")
 
@@ -422,7 +454,7 @@ class LargeWarehouseEnv(_WarehouseBase):
 # The brief says: "Scale all inputs to a similar range" and allows improving
 # the state, e.g. distance to the target, if the change is described and
 # tested with and without. `base_features` is the brief's 8 values scaled to
-# [0, 1]. `enhanced_features` adds 7 values that a real robot could compute
+# [0, 1]. `enhanced_features` adds 13 values that a real robot could compute
 # from its own sensors/map:
 #   dx, dy to the *current* target (pickup before carrying, drop after),
 #   Manhattan distance to that target, and 4 obstacle flags (wall/shelf

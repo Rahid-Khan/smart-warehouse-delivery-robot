@@ -58,12 +58,7 @@ generalization (99.5% → 63.5% with 3 new shelves). Identical-suite results
 are in `docs/EXPERIMENTS.md` and `results/advanced_results.json`; historical
 assignment benchmarks above are unchanged.
 
-**Dashboard pages:** Executive Overview · Interactive Warehouse Simulator
-(live Q-values, battery feasibility, BFS reference path, guided demo
-scenarios, movable pickup/drop) · AI Agent Laboratory · Training Laboratory
-(genuine live training with pause/resume/cancel) · Path Planning
-(BFS/A* vs learned policies) · Experiment Analytics (JSON/CSV export) ·
-Model Management · Technical Documentation.
+**Dashboard:** Overview · Simulator (live tracking, Q-values, guided scenarios) · Agents · Training · Path Planning · Analytics · Documentation.
 
 ```bash
 .venv/bin/pip install -r backend/requirements.txt

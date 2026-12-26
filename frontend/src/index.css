@@ -212,3 +212,57 @@ button { font: inherit; cursor: pointer; }
   .live-shell { height: auto; overflow: visible; }
   .logs-panel { width: 100%; }
 }
+
+/* ---- Responsive justification: every panel scales to the screen ---- */
+.live-top { padding: clamp(10px, 2vh, 20px) clamp(14px, 2.4vw, 36px) 4px; }
+.live-logo { font-size: clamp(17px, 1.6vw, 24px); }
+.logo-mark { width: clamp(30px, 2.8vw, 42px); height: clamp(30px, 2.8vw, 42px); }
+.fleet-panel { left: clamp(12px, 2.2vw, 34px); top: clamp(10px, 2.4vh, 26px);
+  width: clamp(248px, 21vw, 308px); }
+.logs-panel { left: clamp(12px, 2.2vw, 34px); bottom: clamp(12px, 2.4vh, 24px);
+  width: clamp(260px, 22vw, 330px); }
+.right-column { right: clamp(12px, 2.2vw, 34px); top: clamp(10px, 2vh, 20px);
+  width: clamp(262px, 22vw, 326px); gap: clamp(10px, 1.6vh, 16px); }
+.glass, .robot-card { padding: clamp(13px, 1.5vw, 20px); }
+.control-bar { bottom: clamp(12px, 2.4vh, 24px); max-width: calc(100vw - 24px); }
+.gauge { max-height: 15vh; }
+.robot-visual { font-size: clamp(30px, 3.4vw, 46px); }
+
+/* Laptop / small desktop: compact panels, warehouse stays centred */
+@media (max-width: 1366px) {
+  .fleet-thumb { width: 38px; height: 29px; }
+  .status-row { padding: 6px 2px; }
+  .log-line { padding: 3px 0; }
+}
+/* Tablet: two-column justified grid under the warehouse */
+@media (max-width: 1100px) {
+  .live-stage { display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-areas: "stage stage" "fleet robot" "logs status" "traffic traffic" "controls controls";
+    align-items: start; }
+  .iso-canvas { grid-area: stage; }
+  .fleet-panel { grid-area: fleet; }
+  .right-column { grid-area: robot; display: contents; }
+  .robot-card { grid-area: robot; }
+  .status-panel { grid-area: status; }
+  .traffic-panel { grid-area: traffic; }
+  .logs-panel { grid-area: logs; }
+  .control-bar { grid-area: controls; justify-self: center; }
+  .gauge { max-height: 130px; margin: 0 auto; width: min(280px, 100%); }
+}
+/* Phone: single justified column, full-width panels */
+@media (max-width: 680px) {
+  .live-stage { grid-template-columns: 1fr;
+    grid-template-areas: "stage" "controls" "fleet" "robot" "status" "traffic" "logs";
+    padding: 10px; gap: 10px; }
+  .iso-canvas { height: 340px; }
+  .live-nav { display: none; }
+  .control-bar { width: 100%; }
+  .floor-label { display: none; }
+}
+@media (min-width: 1101px) and (max-height: 840px) {
+  .robot-visual { display: none; }
+  .gauge { max-height: 86px; }
+  .gauge-label { margin-top: -26px; }
+  .status-row strong { font-size: 16px; }
+  .fleet-row { padding: 7px 10px; }
+}

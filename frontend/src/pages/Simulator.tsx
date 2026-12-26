@@ -13,6 +13,8 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
   const [speed, setSpeed] = useState(4);
   const [editMode, setEditMode] = useState<"none" | "pickup" | "drop">("none");
   const [error, setError] = useState("");
+  const [log, setLog] = useState<{ t: string; text: string }[]>([]);
+  const startedAt = useRef(Date.now());
   const timer = useRef<number | null>(null);
 
   const create = useCallback(async (overrides: Record<string, unknown> = {}) => {
@@ -25,6 +27,9 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
       });
       setSnap(created);
       setPlaying(false);
+      startedAt.current = Date.now();
+      setLog([{ t: new Date().toLocaleTimeString(),
+                text: `Episode started — pickup (${created.pickup.join(", ")}) → drop (${created.drop.join(", ")})` }]);
     } catch (e) {
       setError(String(e));
     }
@@ -34,7 +39,17 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
 
   const step = useCallback(async () => {
     if (!snap || snap.done) { setPlaying(false); return; }
-    setSnap(await api.stepSimulation(snap.id));
+    const next = await api.stepSimulation(snap.id);
+    setSnap(next);
+    if (["pickup", "delivery", "collision", "charging", "failed"].includes(next.event)
+        || next.done) {
+      const label = next.done
+        ? (next.delivered ? `Delivered in ${next.steps} steps ✓`
+                          : `Episode failed (${next.event}) after ${next.steps} steps`)
+        : `${next.event} at (${next.robot.join(", ")}) · step ${next.steps}`;
+      setLog((prev) => [{ t: new Date().toLocaleTimeString(), text: label },
+                         ...prev].slice(0, 8));
+    }
   }, [snap]);
 
   useEffect(() => {
@@ -63,9 +78,17 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
 
   if (!snap) return <p className="muted">Connecting to simulation backend… {error}</p>;
   const qMax = Math.max(...snap.q_values.map(Math.abs), 0.01);
+  const travelled = Math.max(0, snap.executed_path.length - 1);
+  const remaining = snap.planned_path ? Math.max(0, snap.planned_path.length - 1) : null;
+  const phase = snap.done && snap.delivered ? 3 : snap.carrying ? 1 : 0; // index of current phase; 3 = all done
+  const elapsed = Math.max(0, Math.round((Date.now() - startedAt.current) / 1000));
   return (
     <section>
-      <h2>Interactive Warehouse Simulator</h2>
+      <h2>Interactive Warehouse Simulator
+        <span className={`live-badge ${playing ? "on" : ""}`}>
+          <i />{playing ? "LIVE TRACKING" : snap.done ? "EPISODE DONE" : "READY"}
+        </span>
+      </h2>
       <p className="muted">
         The robot moves only on backend simulation state. Blue line = BFS
         reference plan, green line = executed path. This is a simulation,
@@ -123,6 +146,38 @@ export function Simulator({ models }: { models: ModelInfo[] }) {
               <button onClick={() => scenario("low-battery")}>Low battery</button>
               <button onClick={() => scenario("difficult")}>Difficult warehouse</button>
             </div>
+          </div>
+          <div className="tracker">
+            <div className="tracker-head">
+              <strong>Live robot tracking</strong>
+              <span className="muted small">
+                ({snap.robot.join(", ")}) · {elapsed}s elapsed
+              </span>
+            </div>
+            <div className="phases">
+              {["To pickup", "Carrying parcel", "Delivered"].map((label, i) => (
+                <div key={label}
+                     className={`phase ${phase > i ? "done" : phase === i ? "current" : ""}`}>
+                  <i>{phase > i ? "✓" : i + 1}</i>{label}
+                </div>
+              ))}
+            </div>
+            <div className="tracker-grid">
+              <div><span>Distance travelled</span><strong>{travelled} cells</strong></div>
+              <div><span>BFS steps remaining</span>
+                <strong>{remaining === null ? "—" : remaining}</strong></div>
+              <div><span>Battery range</span>
+                <strong>{snap.safety.battery
+                  ? `${snap.safety.battery.steps_of_battery_left} steps` : "—"}</strong></div>
+              <div><span>Heading</span><strong>{snap.last_action ?? "—"}</strong></div>
+            </div>
+            {log.length > 0 && (
+              <ul className="event-log">
+                {log.map((entry, i) => (
+                  <li key={i}><span>{entry.t}</span>{entry.text}</li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="stats">
             <div><span>Robot</span><strong>({snap.robot.join(", ")})</strong></div>

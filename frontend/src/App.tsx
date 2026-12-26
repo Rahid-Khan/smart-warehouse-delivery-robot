@@ -68,7 +68,7 @@ export default function App() {
           Simulation only — no physical robot.
         </p>
       </aside>
-      <main>
+      <main><div key={page} className="page-enter">
         {backendOk === false && (
           <p className="error">
             Backend offline. Start it from the repo root:
@@ -84,6 +84,7 @@ export default function App() {
         {page === "analytics" && <Analytics summary={summary} />}
         {page === "models" && <Agents models={models} />}
         {page === "docs" && <Docs />}
+        </div>
       </main>
     </div>
   );

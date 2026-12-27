@@ -381,9 +381,19 @@ def main():
 
     # ------------------------------------------------------------ stage 5
     P("5 &nbsp; Stage 5 — Demonstration and viva (1.5 marks)", h1)
-    P("<i>demo/demo.gif</i> shows the saved best model completing three "
-      "deliveries with different random pickup/drop cells, plus one failure "
-      "episode kept in deliberately, as the brief requires. "
+    P("<i>demo/demo.gif</i> shows the final live interface (Figure 5) "
+      "completing three deliveries with different random pickup/drop "
+      "cells; the failure case is the stress test in Stage 4, where the "
+      "same model drops to 63.5% on a changed layout. The interface is a "
+      "single responsive page: isometric warehouse, robot fleet panel, "
+      "live AMR tracking with battery/mission card, fleet status, traffic "
+      "gauge and timestamped event logs, all driven by the real "
+      "simulation backend. A Safety Assist layer (collision veto, loop "
+      "recovery, battery rescue to the charger) is on by default with "
+      "interventions counted and shown; measured on 100 unseen-layout "
+      "missions it lifts the DQN from 75% to 99% and the advanced "
+      "domain-randomised agent from 78% to 95%, with zero collisions. "
+      "GitHub: https://github.com/Rahid-Khan/smart-warehouse-delivery-robot. "
       "<i>python demo_live.py</i> runs the saved "
       "<i>models/best_model.keras</i> live; "
       "<i>python demo_live.py --pickup X Y --drop X Y</i> moves the cells, "
@@ -396,6 +406,10 @@ def main():
       "provide only the Env API and network layers. The full project, "
       "notebook, results and this report are in the submitted ZIP "
       "(15336_RahidKhan.zip) and the GitHub repository.")
+    fig("docs/screenshots/simulator.png", 16.5,
+        "Figure 5: Final single-page live interface — isometric warehouse, "
+        "live robot tracking, battery/mission card, fleet status, traffic "
+        "gauge and event logs.")
     P("<b>Reproducibility.</b> <i>pip install -r requirements.txt</i>, then "
       "<i>python warehouse_env.py</i> (check_env), "
       "<i>python tests/test_env.py</i> (rule tests), "
